@@ -1,0 +1,1075 @@
+/*=========================================================
+    WHISPERS BETWEEN PAGES
+    LETTER.CSS
+=========================================================*/
+
+
+/*=========================================================
+RESET
+=========================================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    width:100%;
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    background:#F8F2EB;
+
+    font-family:"Cormorant Garamond",serif;
+
+    color:#43322D;
+
+}
+
+
+/*=========================================================
+BACKGROUND
+=========================================================*/
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:-5;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #FCF8F4,
+        #F7EFE6
+    );
+
+}
+
+.paper-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:.08;
+
+    background-image:
+
+    radial-gradient(
+
+        rgba(255,255,255,.8) 1px,
+
+        transparent 1px
+
+    );
+
+    background-size:5px 5px;
+
+}
+
+.sunlight{
+
+    position:absolute;
+
+    top:-250px;
+
+    right:-220px;
+
+    width:900px;
+
+    height:900px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(
+
+        circle,
+
+        rgba(255,244,210,.55),
+
+        transparent 70%
+
+    );
+
+    filter:blur(70px);
+
+}
+
+
+/*=========================================================
+LETTER PAGE LAYOUT
+=========================================================*/
+
+.letter-page{
+
+    width:100%;
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:80px 20px;
+
+}
+
+
+/*=========================================================
+LETTER PAPER
+=========================================================*/
+
+.letter{
+
+    width:720px;
+
+    max-width:100%;
+
+    min-height:700px;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #fffdf9 0%,
+            #fef9f2 100%
+        );
+
+    border-radius:8px;
+
+    box-shadow:
+
+        0 35px 70px rgba(0,0,0,.18),
+
+        inset 0 0 2px rgba(255,255,255,.8);
+
+    position:relative;
+
+    padding:70px 60px;
+
+    overflow:hidden;
+
+    transform:translateY(0);
+
+    transition:
+
+        opacity .9s ease;
+
+}
+
+
+/*=========================================================
+PAPER TEXTURE
+=========================================================*/
+
+.letter::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:.10;
+
+    pointer-events:none;
+
+    background-image:
+
+        radial-gradient(
+            rgba(0,0,0,.08) .6px,
+            transparent .6px
+        );
+
+    background-size:8px 8px;
+
+}
+
+
+/*=========================================================
+PAPER SHADOW BORDER
+=========================================================*/
+
+.letter::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:18px;
+
+    border:1px solid rgba(214,190,166,.35);
+
+    border-radius:6px;
+
+    pointer-events:none;
+
+}
+
+
+/*=========================================================
+PAPER CORNERS
+=========================================================*/
+
+.corner{
+
+    position:absolute;
+
+    width:40px;
+
+    height:40px;
+
+    border:1px solid rgba(212,185,165,.4);
+
+}
+
+.corner.top-left{
+
+    top:18px;
+
+    left:18px;
+
+    border-right:none;
+
+    border-bottom:none;
+
+}
+
+.corner.top-right{
+
+    top:18px;
+
+    right:18px;
+
+    border-left:none;
+
+    border-bottom:none;
+
+}
+
+.corner.bottom-left{
+
+    bottom:18px;
+
+    left:18px;
+
+    border-right:none;
+
+    border-top:none;
+
+}
+
+.corner.bottom-right{
+
+    bottom:18px;
+
+    right:18px;
+
+    border-left:none;
+
+    border-top:none;
+
+}
+
+
+/*=========================================================
+LETTER HEADER
+=========================================================*/
+
+.letter-top{
+
+    text-align:center;
+
+    margin-bottom:50px;
+
+}
+
+.letter-top h2{
+
+    font-size:2.8rem;
+
+    font-weight:500;
+
+    color:#43312d;
+
+    margin-bottom:15px;
+
+}
+
+.letter-top span{
+
+    font-size:1.2rem;
+
+    color:#7b6862;
+
+    font-style:italic;
+
+}
+
+
+/*=========================================================
+LETTER BODY
+=========================================================*/
+
+.letter-body{
+
+    padding:0 10px;
+
+}
+
+/*=========================================================
+FAIL-SAFE VISIBILITY
+Guarantee the letter content is always visible —
+never hidden by animations or timers.
+=========================================================*/
+
+.letter-top,
+.letter-body,
+.letter-top h2,
+.letter-top span,
+.letter-body p{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transition:
+
+        opacity .7s ease,
+
+        transform .7s ease;
+
+}
+
+.letter-body p{
+
+    font-size:1.25rem;
+
+    line-height:2;
+
+    color:#4d3a35;
+
+    margin-bottom:28px;
+
+    text-align:justify;
+
+    letter-spacing:.3px;
+
+}
+
+/*=========================================================
+GENTLE ENTRANCE ANIMATION (TRANSFORM ONLY)
+Opacity never drops below 1 — text is always readable.
+If JS never adds these classes, content just stays put.
+=========================================================*/
+
+.letter-animating .letter-top h2,
+.letter-animating .letter-top span,
+.letter-animating .letter-body p{
+
+    opacity:1;
+
+    transform:translateY(16px);
+
+    transition:
+
+        transform .8s cubic-bezier(.22,1,.36,1);
+
+}
+
+.letter-animating .letter-top h2.letter-revealed,
+.letter-animating .letter-top span.letter-revealed,
+.letter-animating .letter-body p.letter-revealed{
+
+    transform:translateY(0);
+
+}
+
+
+/*=========================================================
+SIGNATURE
+=========================================================*/
+
+.signature{
+
+    margin-top:60px;
+
+    text-align:right;
+
+    font-family:"Great Vibes",cursive;
+
+    font-size:2.4rem;
+
+    color:#b3394a;
+
+    opacity:.85;
+
+    animation:signatureGlow 5s ease-in-out infinite;
+
+}
+
+@keyframes signatureGlow{
+
+    0%,100%{
+
+        opacity:.75;
+
+    }
+
+    50%{
+
+        opacity:1;
+
+    }
+
+}
+
+
+/*=========================================================
+BACK LINK
+=========================================================*/
+
+.back-link{
+
+    display:inline-block;
+
+    margin-top:50px;
+
+    margin-bottom:40px;
+
+    font-size:1.15rem;
+
+    color:#8a6b64;
+
+    text-decoration:none;
+
+    letter-spacing:.5px;
+
+    transition:
+
+        color .35s ease,
+
+        transform .35s ease;
+
+}
+
+.back-link:hover{
+
+    color:#b3394a;
+
+    transform:translateX(-4px);
+
+}
+
+
+/*=========================================================
+SCROLLBAR
+=========================================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#F6EFE7;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#D7C5BA;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#C9B2A4;
+
+}
+
+
+/*=========================================================
+LETTER NAVIGATION
+=========================================================*/
+
+.letter-nav{
+
+    width:720px;
+
+    max-width:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:18px;
+
+    margin-top:40px;
+
+}
+
+.letter-nav-buttons{
+
+    display:flex;
+
+    gap:30px;
+
+    justify-content:center;
+
+    width:100%;
+
+}
+
+.nav-link{
+
+    display:inline-block;
+
+    padding:12px 28px;
+
+    font-size:1.1rem;
+
+    color:#8a6b64;
+
+    text-decoration:none;
+
+    letter-spacing:.5px;
+
+    border:1px solid rgba(138,107,100,.25);
+
+    border-radius:30px;
+
+    transition:
+
+        color .35s ease,
+
+        background .35s ease,
+
+        transform .35s ease;
+
+}
+
+.nav-link:hover{
+
+    color:#b3394a;
+
+    background:rgba(179,57,74,.06);
+
+    transform:translateY(-2px);
+
+}
+
+
+/*=========================================================
+RESPONSIVE
+=========================================================*/
+
+@media(max-width:900px){
+
+.letter{
+
+    padding:50px 40px;
+
+    min-height:auto;
+
+}
+
+.letter-top h2{
+
+    font-size:2.2rem;
+
+}
+
+.letter-body p{
+
+    font-size:1.1rem;
+
+}
+
+.signature{
+
+    font-size:2rem;
+
+}
+
+.letter-nav{
+
+    gap:14px;
+
+}
+
+.nav-link{
+
+    padding:10px 22px;
+
+    font-size:1rem;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.letter-page{
+
+    padding:40px 15px;
+
+}
+
+.letter{
+
+    padding:35px 22px;
+
+    border-radius:5px;
+
+}
+
+.letter::after{
+
+    inset:12px;
+
+}
+
+.letter .corner{
+
+    width:28px;
+
+    height:28px;
+
+}
+
+.corner.top-left{
+
+    top:12px;
+
+    left:12px;
+
+}
+
+.corner.top-right{
+
+    top:12px;
+
+    right:12px;
+
+}
+
+.corner.bottom-left{
+
+    bottom:12px;
+
+    left:12px;
+
+}
+
+.corner.bottom-right{
+
+    bottom:12px;
+
+    right:12px;
+
+}
+
+.letter-top h2{
+
+    font-size:1.8rem;
+
+}
+
+.letter-top{
+
+    margin-bottom:35px;
+
+}
+
+.letter-body p{
+
+    font-size:1rem;
+
+    line-height:1.9;
+
+    margin-bottom:22px;
+
+}
+
+.signature{
+
+    font-size:1.7rem;
+
+    margin-top:40px;
+
+}
+
+.back-link{
+
+    font-size:1rem;
+
+}
+
+.letter-nav-buttons{
+
+    gap:16px;
+
+}
+
+.nav-link{
+
+    padding:10px 16px;
+
+    font-size:.95rem;
+
+}
+
+}
+
+
+/*=========================================================
+EXTRA SMALL DEVICES
+=========================================================*/
+
+@media(max-width:400px){
+
+.letter-page{
+
+    padding:24px 10px;
+
+}
+
+.letter{
+
+    padding:24px 14px;
+
+    border-radius:4px;
+
+}
+
+.letter::after{
+
+    inset:8px;
+
+}
+
+.letter .corner{
+
+    width:22px;
+
+    height:22px;
+
+}
+
+.corner.top-left{
+
+    top:8px;
+
+    left:8px;
+
+}
+
+.corner.top-right{
+
+    top:8px;
+
+    right:8px;
+
+}
+
+.corner.bottom-left{
+
+    bottom:8px;
+
+    left:8px;
+
+}
+
+.corner.bottom-right{
+
+    bottom:8px;
+
+    right:8px;
+
+}
+
+.letter-top h2{
+
+    font-size:1.4rem;
+
+    margin-bottom:8px;
+
+}
+
+.letter-top span{
+
+    font-size:.95rem;
+
+}
+
+.letter-top{
+
+    margin-bottom:22px;
+
+}
+
+.letter-body{
+
+    padding:0;
+
+}
+
+.letter-body p{
+
+    font-size:.9rem;
+
+    line-height:1.8;
+
+    margin-bottom:16px;
+
+    text-align:left;
+
+}
+
+.signature{
+
+    font-size:1.4rem;
+
+    margin-top:28px;
+
+}
+
+.back-link{
+
+    font-size:.85rem;
+
+    margin-top:28px;
+
+}
+
+.letter-nav{
+
+    gap:10px;
+
+    margin-top:24px;
+
+}
+
+.letter-nav-buttons{
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+}
+
+.nav-link{
+
+    padding:8px 14px;
+
+    font-size:.85rem;
+
+}
+
+}
+
+
+/*=========================================================
+LANDSCAPE PHONES
+=========================================================*/
+
+@media(max-height:500px)and(orientation:landscape){
+
+.letter-page{
+
+    padding:20px 15px;
+
+    justify-content:flex-start;
+
+    padding-top:40px;
+
+}
+
+.letter{
+
+    padding:24px 20px;
+
+    min-height:auto;
+
+}
+
+.letter::after{
+
+    inset:8px;
+
+}
+
+.letter .corner{
+
+    width:24px;
+
+    height:24px;
+
+}
+
+.corner.top-left{
+
+    top:8px;
+
+    left:8px;
+
+}
+
+.corner.top-right{
+
+    top:8px;
+
+    right:8px;
+
+}
+
+.corner.bottom-left{
+
+    bottom:8px;
+
+    left:8px;
+
+}
+
+.corner.bottom-right{
+
+    bottom:8px;
+
+    right:8px;
+
+}
+
+.letter-top{
+
+    margin-bottom:16px;
+
+}
+
+.letter-top h2{
+
+    font-size:1.3rem;
+
+    margin-bottom:6px;
+
+}
+
+.letter-top span{
+
+    font-size:.85rem;
+
+}
+
+.letter-body p{
+
+    font-size:.85rem;
+
+    line-height:1.7;
+
+    margin-bottom:12px;
+
+}
+
+.signature{
+
+    font-size:1.2rem;
+
+    margin-top:18px;
+
+}
+
+.back-link{
+
+    font-size:.8rem;
+
+    margin-top:18px;
+
+}
+
+.letter-nav{
+
+    gap:8px;
+
+    margin-top:16px;
+
+}
+
+.letter-nav-buttons{
+
+    gap:8px;
+
+}
+
+.nav-link{
+
+    padding:6px 12px;
+
+    font-size:.8rem;
+
+}
+
+}
+
+
+/*=========================================================
+TOUCH OPTIMIZATION
+=========================================================*/
+
+@media(hover:none)and(pointer:coarse){
+
+.nav-link,
+
+.back-link{
+
+    -webkit-tap-highlight-color:transparent;
+
+    touch-action:manipulation;
+
+}
+
+}
+
+
+/*=========================================================
+REDUCED MOTION
+=========================================================*/
+
+@media(prefers-reduced-motion:reduce){
+
+    *{
+
+        animation:none !important;
+
+        transition:none !important;
+
+        scroll-behavior:auto !important;
+
+    }
+
+}
+

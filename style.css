@@ -1,0 +1,665 @@
+/*=========================================================
+    WHISPERS BETWEEN PAGES
+    MAIN STYLE
+=========================================================*/
+
+/*=========================
+RESET
+=========================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    width:100%;
+    height:100vh;
+
+    overflow:hidden;
+
+    background:#F8F1E7;
+
+    font-family:"Cormorant Garamond",serif;
+
+    color:#3B2A25;
+
+    position:relative;
+
+}
+
+/*=========================
+BACKGROUND
+=========================*/
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:-5;
+
+    overflow:hidden;
+
+    background:
+
+    radial-gradient(circle at top right,
+    rgba(255,250,245,.95),
+    transparent 45%),
+
+    linear-gradient(
+    180deg,
+    #FBF6F0 0%,
+    #F8F1E7 100%);
+
+}
+
+/*=========================
+Paper Texture
+=========================*/
+
+.paper-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:.12;
+
+    pointer-events:none;
+
+    background-image:
+
+    radial-gradient(
+    rgba(255,255,255,.8) 1px,
+    transparent 1px);
+
+    background-size:5px 5px;
+
+}
+
+/*=========================
+Sunlight
+=========================*/
+
+.sunlight{
+
+    position:absolute;
+
+    top:-250px;
+
+    right:-220px;
+
+    width:850px;
+
+    height:850px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(circle,
+    rgba(255,242,205,.55),
+    transparent 72%);
+
+    filter:blur(70px);
+
+    animation:
+    sunlightMove
+    12s ease-in-out infinite;
+
+}
+
+/*=========================
+Dust
+=========================*/
+
+.dust{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+.dust::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:3px;
+
+    height:3px;
+
+    border-radius:50%;
+
+    background:white;
+
+    opacity:.4;
+
+    box-shadow:
+
+    120px 80px white,
+    250px 220px white,
+    410px 150px white,
+    640px 310px white,
+    800px 120px white,
+    1020px 250px white,
+    280px 550px white,
+    600px 620px white,
+    920px 700px white;
+
+    animation:
+
+    dustFloat
+
+    20s linear infinite;
+
+}
+
+/*=========================
+MAIN SCENE
+=========================*/
+
+.scene{
+
+    width:100%;
+
+    height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:40px;
+
+}
+
+/*=========================
+TITLE
+=========================*/
+
+.intro h1{
+
+    font-size:4.8rem;
+
+    font-weight:500;
+
+    margin-bottom:18px;
+
+    color:#3B2A25;
+
+    letter-spacing:2px;
+
+}
+
+/*=========================
+DESCRIPTION
+=========================*/
+
+.intro p{
+
+    max-width:700px;
+
+    margin:auto;
+
+    font-size:1.3rem;
+
+    line-height:1.9;
+
+    color:#6C5B56;
+
+    margin-bottom:65px;
+
+}
+
+/*=========================
+ENVELOPE
+=========================*/
+
+.envelope-area{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+#mainEnvelope{
+
+    width:390px;
+
+    cursor:pointer;
+
+    user-select:none;
+
+    transition:
+
+    transform .6s ease,
+
+    filter .6s ease;
+
+    filter:
+
+    drop-shadow(
+    0 20px 30px
+    rgba(0,0,0,.18));
+
+}
+
+/*=========================
+HOVER
+=========================*/
+
+#mainEnvelope:hover{
+
+    transform:
+
+    translateY(-12px)
+
+    scale(1.03);
+
+    filter:
+
+    drop-shadow(
+    0 35px 55px
+    rgba(0,0,0,.22));
+
+}
+
+/*=========================
+CLICK ANIMATION
+=========================*/
+
+#mainEnvelope.open{
+
+    animation:
+
+    envelopeOpen
+
+    1.2s ease forwards;
+
+}
+
+@keyframes envelopeOpen{
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+
+    }
+
+    100%{
+
+        transform:scale(6);
+
+        opacity:0;
+
+    }
+
+}
+
+/*=========================
+HINT
+=========================*/
+
+.hint{
+
+    margin-top:35px;
+
+    font-size:1.2rem;
+
+    color:#8A6B64;
+
+    letter-spacing:1px;
+
+    animation:
+
+    fadePulse
+
+    3s infinite;
+
+}
+
+/*=========================
+FADE SCREEN
+=========================*/
+
+#fade{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#F8F1E7;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:1.2s;
+
+    z-index:999;
+
+}
+
+/*=========================
+RESPONSIVE
+=========================*/
+
+@media(max-width:768px){
+
+.intro h1{
+
+font-size:3rem;
+
+}
+
+.intro p{
+
+font-size:1.1rem;
+
+margin-bottom:40px;
+
+}
+
+#mainEnvelope{
+
+width:280px;
+
+}
+
+}
+
+@media(max-width:500px){
+
+.scene{
+
+padding:20px;
+1
+}
+
+.intro h1{
+
+font-size:2.2rem;
+
+}
+
+.intro p{
+
+font-size:1rem;
+
+}
+
+#mainEnvelope{
+
+width:220px;
+
+}
+
+.hint{
+
+font-size:1rem;
+
+}
+
+}
+
+/*=========================
+EXTRA SMALL DEVICES
+=========================*/
+
+@media(max-width:400px){
+
+.scene{
+
+padding:16px;
+
+}
+
+.intro h1{
+
+font-size:1.7rem;
+
+}
+
+.intro p{
+
+font-size:.9rem;
+
+margin-bottom:30px;
+
+}
+
+#mainEnvelope{
+
+width:170px;
+
+}
+
+.hint{
+
+font-size:.85rem;
+
+margin-top:25px;
+
+}
+
+}
+
+/*=========================
+TOUCH OPTIMIZATION
+=========================*/
+
+@media(hover:none)and(pointer:coarse){
+
+#mainEnvelope{
+
+cursor:default;
+
+-webkit-tap-highlight-color:transparent;
+
+touch-action:manipulation;
+
+}
+
+.hint{
+
+animation:fadePulse 4s infinite;
+
+}
+
+}
+
+/*=========================
+LANDSCAPE PHONES
+=========================*/
+
+@media(max-height:500px)and(orientation:landscape){
+
+.scene{
+
+height:auto;
+
+min-height:100vh;
+
+padding:30px 20px;
+
+}
+
+.intro h1{
+
+font-size:1.8rem;
+
+margin-bottom:10px;
+
+}
+
+.intro p{
+
+font-size:.9rem;
+
+margin-bottom:25px;
+
+}
+
+#mainEnvelope{
+
+width:150px;
+
+}
+
+.hint{
+
+margin-top:18px;
+
+font-size:.85rem;
+
+}
+
+}
+
+
+/*=========================================================
+    COUNTDOWN TIMER
+=========================================================*/
+
+.countdown-container{
+
+    margin-bottom:40px;
+
+    text-align:center;
+
+}
+
+.countdown-label{
+
+    font-size:1rem;
+
+    color:#8A6B64;
+
+    letter-spacing:1px;
+
+    margin-bottom:16px;
+
+    font-style:italic;
+
+}
+
+.countdown-numbers{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:8px;
+
+}
+
+.countdown-block{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    min-width:60px;
+
+}
+
+.countdown-value{
+
+    font-size:2.4rem;
+
+    font-weight:500;
+
+    color:#3B2A25;
+
+    line-height:1;
+
+    font-feature-settings:"tnum";
+
+}
+
+.countdown-unit{
+
+    font-size:.75rem;
+
+    color:#9A7F77;
+
+    letter-spacing:1px;
+
+    margin-top:4px;
+
+    text-transform:uppercase;
+
+}
+
+.countdown-sep{
+
+    font-size:2rem;
+
+    color:#D7C5BA;
+
+    margin-top:-10px;
+
+}
+
+@media(max-width:500px){
+
+    .countdown-value{
+
+        font-size:1.7rem;
+
+    }
+
+    .countdown-block{
+
+        min-width:40px;
+
+    }
+
+    .countdown-sep{
+
+        font-size:1.4rem;
+
+    }
+
+    .countdown-label{
+
+        font-size:.85rem;
+
+    }
+
+}

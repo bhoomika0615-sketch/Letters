@@ -1,0 +1,758 @@
+/*=========================================================
+    WHISPERS BETWEEN PAGES
+    WELCOME SCREEN CSS
+=========================================================*/
+
+
+/*=========================================================
+    RESET
+=========================================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+html,
+body{
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    font-family:"Cormorant Garamond",serif;
+
+}
+
+
+/*=========================================================
+    BODY
+=========================================================*/
+
+body{
+
+    background:#F8F2EB;
+
+    color:#3B2A25;
+
+}
+
+
+/*=========================================================
+    BACKGROUND
+=========================================================*/
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+        180deg,
+        #FCF7F2,
+        #F7EFE6
+    );
+
+}
+
+
+
+/*=========================================================
+    PAPER TEXTURE
+=========================================================*/
+
+.paper{
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:.12;
+
+
+    background-image:
+
+    radial-gradient(
+
+        rgba(255,255,255,.9) 1px,
+
+        transparent 1px
+
+    );
+
+
+    background-size:6px 6px;
+
+}
+
+
+
+/*=========================================================
+    SUNLIGHT
+=========================================================*/
+
+.sunlight{
+
+    position:absolute;
+
+    width:900px;
+
+    height:900px;
+
+    right:-280px;
+
+    top:-280px;
+
+    border-radius:50%;
+
+
+    background:
+
+    radial-gradient(
+
+        circle,
+
+        rgba(255,243,215,.55),
+
+        transparent 70%
+
+    );
+
+
+    filter:blur(80px);
+
+
+    animation:
+
+    sunlightMove 12s ease-in-out infinite;
+
+}
+
+
+
+/*=========================================================
+    WELCOME SECTION
+=========================================================*/
+
+.welcome{
+
+    position:relative;
+
+    width:100%;
+
+    height:100vh;
+
+
+    display:flex;
+
+    flex-direction:column;
+
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    text-align:center;
+
+}
+
+
+
+/*=========================================================
+    ENVELOPE
+=========================================================*/
+
+#welcomeEnvelope{
+
+
+    width:380px;
+
+
+    max-width:70vw;
+
+
+    cursor:pointer;
+
+
+    user-select:none;
+
+
+    opacity:0;
+
+
+    transform:
+
+    translateY(40px)
+
+    scale(.92);
+
+
+
+    animation:
+
+    envelopeAppear
+
+    1.8s ease forwards;
+
+
+
+    filter:
+
+    drop-shadow(
+
+        0 20px 30px rgba(0,0,0,.18)
+
+    );
+
+
+}
+
+
+
+/*=========================================================
+    ENVELOPE OPEN
+=========================================================*/
+
+
+#welcomeEnvelope.open{
+
+
+    animation:
+
+    envelopeOpening
+
+    2.2s ease forwards;
+
+
+}
+
+
+
+@keyframes envelopeAppear{
+
+
+    0%{
+
+        opacity:0;
+
+        transform:
+
+        translateY(45px)
+
+        scale(.90);
+
+    }
+
+
+    100%{
+
+        opacity:1;
+
+        transform:
+
+        translateY(0)
+
+        scale(1);
+
+    }
+
+
+}
+
+
+
+
+@keyframes envelopeOpening{
+
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+
+    40%{
+
+        transform:
+
+        translateY(-15px)
+
+        scale(1.04);
+
+    }
+
+
+    70%{
+
+        transform:
+
+        translateY(-25px)
+
+        scale(1.06);
+
+    }
+
+
+    100%{
+
+        transform:
+
+        translateY(-35px)
+
+        scale(1.08);
+
+    }
+
+
+}
+
+
+
+/*=========================================================
+    LETTER
+=========================================================*/
+
+
+#letter{
+
+
+    width:700px;
+
+
+    max-width:90%;
+
+
+    margin-top:45px;
+
+
+
+    opacity:0;
+
+
+
+    transform:
+
+    translateY(30px);
+
+
+
+    transition:
+
+    opacity 1.2s ease,
+
+    transform 1.2s ease;
+
+
+}
+
+
+
+#letter.show{
+
+
+    opacity:1;
+
+
+    transform:
+
+    translateY(0);
+
+
+}
+
+
+
+#letter p{
+
+
+    font-size:1.6rem;
+
+
+    line-height:2.1;
+
+
+    color:#5B4A45;
+
+
+    letter-spacing:.5px;
+
+
+}
+
+
+
+#letter p:not(:last-child){
+
+    margin-bottom:12px;
+
+}
+
+
+
+/*=========================================================
+    SKIP BUTTON
+=========================================================*/
+
+
+#skip{
+
+
+    margin-top:60px;
+
+
+    border:none;
+
+
+    background:none;
+
+
+    cursor:pointer;
+
+
+
+    font-family:"Cormorant Garamond",serif;
+
+
+    font-size:1.1rem;
+
+
+    letter-spacing:3px;
+
+
+    color:#86655F;
+
+
+    transition:.3s;
+
+
+}
+
+
+
+#skip:hover{
+
+
+    opacity:.55;
+
+
+    transform:translateY(-3px);
+
+
+}
+
+
+
+/*=========================================================
+    PAGE FADE OUT
+=========================================================*/
+
+
+.fadeOut{
+
+
+    animation:
+
+    pageFadeOut
+
+    1.2s ease forwards;
+
+
+}
+
+
+
+@keyframes pageFadeOut{
+
+
+    from{
+
+        opacity:1;
+
+    }
+
+
+    to{
+
+        opacity:0;
+
+    }
+
+
+}
+
+
+
+/*=========================================================
+    SUNLIGHT MOVEMENT
+=========================================================*/
+
+
+@keyframes sunlightMove{
+
+
+    0%{
+
+        transform:translate(0,0);
+
+    }
+
+
+    50%{
+
+        transform:translate(-40px,30px);
+
+    }
+
+
+    100%{
+
+        transform:translate(0,0);
+
+    }
+
+
+}
+
+
+
+/*=========================================================
+    RESPONSIVE
+=========================================================*/
+
+
+@media(max-width:900px){
+
+
+    #welcomeEnvelope{
+
+        width:300px;
+
+    }
+
+
+    #letter p{
+
+        font-size:1.35rem;
+
+    }
+
+
+}
+
+
+
+
+@media(max-width:600px){
+
+
+    #welcomeEnvelope{
+
+        width:220px;
+
+    }
+
+
+
+    #letter{
+
+        margin-top:30px;
+
+    }
+
+
+
+    #letter p{
+
+        font-size:1.05rem;
+
+        line-height:1.8;
+
+    }
+
+
+
+    #skip{
+
+        margin-top:40px;
+
+        font-size:1rem;
+
+    }
+
+
+}
+
+
+
+/*=========================================================
+    EXTRA SMALL DEVICES
+=========================================================*/
+
+
+@media(max-width:400px){
+
+
+    #welcomeEnvelope{
+
+        width:160px;
+
+    }
+
+
+    #letter{
+
+        margin-top:22px;
+
+    }
+
+
+    #letter p{
+
+        font-size:.9rem;
+
+        line-height:1.7;
+
+    }
+
+
+    #letter p:not(:last-child){
+
+        margin-bottom:8px;
+
+    }
+
+
+    #skip{
+
+        font-size:.85rem;
+
+        margin-top:28px;
+
+    }
+
+
+}
+
+
+
+/*=========================================================
+    LANDSCAPE PHONES
+=========================================================*/
+
+
+@media(max-height:500px)and(orientation:landscape){
+
+
+    .welcome{
+
+        padding:20px;
+
+        height:auto;
+
+        min-height:100vh;
+
+    }
+
+
+    #welcomeEnvelope{
+
+        width:130px;
+
+    }
+
+
+    #letter{
+
+        margin-top:16px;
+
+    }
+
+
+    #letter p{
+
+        font-size:.85rem;
+
+        line-height:1.5;
+
+    }
+
+
+    #letter p:not(:last-child){
+
+        margin-bottom:6px;
+
+    }
+
+
+    #skip{
+
+        font-size:.8rem;
+
+        margin-top:18px;
+
+    }
+
+
+}
+
+
+
+/*=========================================================
+    TOUCH OPTIMIZATION
+=========================================================*/
+
+
+@media(hover:none)and(pointer:coarse){
+
+
+    #welcomeEnvelope{
+
+        -webkit-tap-highlight-color:transparent;
+
+        touch-action:manipulation;
+
+    }
+
+
+    #skip{
+
+        padding:14px 0;
+
+        -webkit-tap-highlight-color:transparent;
+
+    }
+
+
+}
+
+
+
+/*=========================================================
+    REDUCED MOTION
+=========================================================*/
+
+
+@media(prefers-reduced-motion:reduce){
+
+
+    *{
+
+        animation:none !important;
+
+        transition:none !important;
+
+    }
+
+
+}

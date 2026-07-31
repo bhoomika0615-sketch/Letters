@@ -1,0 +1,1370 @@
+/*=========================================================
+    WHISPERS BETWEEN PAGES
+    LOGIN.CSS
+=========================================================*/
+
+/*=========================================
+RESET
+=========================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+
+    width:100%;
+    height:100%;
+    overflow:hidden;
+
+    font-family:"Cormorant Garamond",serif;
+
+}
+
+/*=========================================
+BODY
+=========================================*/
+
+body{
+
+    background:#f8f1e7;
+    position:relative;
+
+}
+
+/*=========================================
+BACKGROUND
+=========================================*/
+
+.background{
+
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-20;
+
+    background:
+    linear-gradient(
+        180deg,
+        #fbf6ef 0%,
+        #f6ecdf 100%
+    );
+
+}
+
+/*=========================================
+Paper Texture
+=========================================*/
+
+.paper-texture{
+
+    position:absolute;
+    inset:0;
+
+    opacity:.14;
+
+    background-image:
+
+    radial-gradient(
+        rgba(255,255,255,.7) 1px,
+        transparent 1px
+    );
+
+    background-size:5px 5px;
+
+}
+
+/*=========================================
+Morning Light
+=========================================*/
+
+.sunlight{
+
+    position:absolute;
+
+    width:900px;
+    height:900px;
+
+    right:-250px;
+    top:-250px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,244,205,.55),
+    transparent 72%);
+
+    filter:blur(70px);
+
+    animation:
+    sunlightMove
+    12s ease-in-out infinite;
+
+}
+
+/*=========================================
+Dust Layer
+=========================================*/
+
+.dust-layer{
+
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+
+}
+
+.dust-layer::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:3px;
+    height:3px;
+
+    background:white;
+
+    border-radius:50%;
+
+    box-shadow:
+
+    120px 50px white,
+    340px 140px white,
+    650px 220px white,
+    890px 110px white,
+    1020px 300px white,
+    760px 520px white,
+    400px 620px white,
+    200px 700px white,
+    980px 760px white;
+
+    animation:
+    dustFloat
+    20s linear infinite;
+
+    opacity:.35;
+
+}
+
+/*=========================================
+Desk Area
+=========================================*/
+
+.desk{
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+
+}
+
+/*=========================================
+Hero Section
+=========================================*/
+
+.envelope-section{
+
+    text-align:center;
+    z-index:5;
+
+}
+
+/*=========================================
+Heading
+=========================================*/
+
+.title{
+
+    font-size:4rem;
+
+    font-weight:500;
+
+    color:#3b2d29;
+
+    margin-bottom:18px;
+
+}
+
+/*=========================================
+Subtitle
+=========================================*/
+
+.subtitle{
+
+    width:700px;
+
+    max-width:90%;
+
+    margin:auto;
+
+    font-size:1.3rem;
+
+    color:#6b5a55;
+
+    line-height:1.8;
+
+    margin-bottom:60px;
+
+}
+
+/*=========================================
+Envelope
+=========================================*/
+
+#envelopeContainer{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+#loginEnvelope{
+
+    width:430px;
+
+    cursor:pointer;
+
+    user-select:none;
+
+    transition:
+
+    transform .7s cubic-bezier(.22,1,.36,1),
+
+    filter .7s,
+
+    opacity .6s;
+
+    filter:
+    drop-shadow(
+    0 25px 35px
+    rgba(0,0,0,.18));
+
+}
+
+/*=========================================
+Hover
+=========================================*/
+
+#loginEnvelope:hover{
+
+    transform:
+
+    translateY(-14px)
+
+    rotate(-1deg)
+
+    scale(1.04);
+
+    filter:
+    drop-shadow(
+    0 40px 55px
+    rgba(0,0,0,.22));
+
+}
+
+/*=========================================
+Click Hint
+=========================================*/
+
+.clickHint{
+
+    margin-top:35px;
+
+    font-size:1.2rem;
+
+    letter-spacing:2px;
+
+    color:#87655d;
+
+    animation:
+
+    fadePulse
+
+    3s infinite;
+
+}
+
+/*=========================================
+Flowers
+=========================================*/
+
+.flower{
+
+    position:absolute;
+
+    width:170px;
+
+    pointer-events:none;
+
+    user-select:none;
+
+    opacity:.92;
+
+}
+
+.flower-left{
+
+    top:90px;
+
+    left:70px;
+
+    transform:
+    rotate(-12deg);
+
+}
+
+.flower-right{
+
+    bottom:70px;
+
+    right:90px;
+
+    transform:
+    rotate(12deg);
+
+}
+/*=========================================================
+    LETTER OVERLAY
+=========================================================*/
+
+#letterOverlay{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(245,239,230,.65);
+
+    backdrop-filter:blur(8px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:
+
+        opacity .8s ease,
+
+        visibility .8s ease;
+
+    z-index:100;
+
+}
+
+/*==============================
+Show Overlay
+==============================*/
+
+#letterOverlay.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+/*==============================
+Letter Paper
+==============================*/
+
+.letter{
+
+    width:700px;
+
+    max-width:92%;
+
+    min-height:680px;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #fffdf9 0%,
+            #fef9f2 100%
+        );
+
+    border-radius:8px;
+
+    box-shadow:
+
+        0 35px 70px rgba(0,0,0,.18),
+
+        inset 0 0 2px rgba(255,255,255,.8);
+
+    position:relative;
+
+    padding:70px 60px;
+
+    overflow:hidden;
+
+    transform:
+
+        translateY(80px)
+
+        scale(.92);
+
+    opacity:0;
+
+    transition:
+
+        transform .9s cubic-bezier(.22,1,.36,1),
+
+        opacity .9s ease;
+
+}
+
+/*==============================
+Open Letter
+==============================*/
+
+#letterOverlay.show .letter{
+
+    transform:
+
+        translateY(0)
+
+        scale(1);
+
+    opacity:1;
+
+}
+
+/*==============================
+Paper Texture
+==============================*/
+
+.letter::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:.10;
+
+    pointer-events:none;
+
+    background-image:
+
+        radial-gradient(
+            rgba(0,0,0,.08) .6px,
+            transparent .6px
+        );
+
+    background-size:8px 8px;
+
+}
+
+/*==============================
+Paper Shadow
+==============================*/
+
+.letter::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:18px;
+
+    border:1px solid rgba(214,190,166,.35);
+
+    border-radius:6px;
+
+    pointer-events:none;
+
+}
+
+/*=========================================================
+    HEADER
+=========================================================*/
+
+.letter-top{
+
+    text-align:center;
+
+    margin-bottom:60px;
+
+}
+
+.letter-top h2{
+
+    font-size:3rem;
+
+    font-weight:500;
+
+    color:#43312d;
+
+    margin-bottom:15px;
+
+}
+
+.letter-top span{
+
+    font-size:1.2rem;
+
+    color:#7b6862;
+
+    font-style:italic;
+
+}
+
+/*=========================================================
+    LOGIN FORM
+=========================================================*/
+
+#loginForm{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+/*==============================
+Inputs
+==============================*/
+
+#loginForm input{
+
+    width:100%;
+
+    border:none;
+
+    border-bottom:2px solid #d8c4b4;
+
+    background:transparent;
+
+    padding:15px 5px;
+
+    font-size:1.15rem;
+
+    font-family:"Cormorant Garamond",serif;
+
+    color:#3b2d29;
+
+    outline:none;
+
+    transition:.35s;
+
+}
+
+/*==============================
+Placeholder
+==============================*/
+
+#loginForm input::placeholder{
+
+    color:#9d8c83;
+
+    letter-spacing:1px;
+
+}
+
+/*==============================
+Focus
+==============================*/
+
+#loginForm input:focus{
+
+    border-bottom:
+
+    2px solid
+
+    #b33a4a;
+
+}
+
+/*=========================================================
+    BUTTON
+=========================================================*/
+
+#loginForm button{
+
+    margin-top:35px;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #d85a6d,
+            #b3394a
+        );
+
+    color:white;
+
+    font-size:1.15rem;
+
+    font-family:"Cormorant Garamond",serif;
+
+    letter-spacing:1px;
+
+    cursor:pointer;
+
+    transition:
+
+        transform .35s,
+
+        box-shadow .35s,
+
+        background .35s;
+
+    box-shadow:
+
+        0 14px 24px
+
+        rgba(179,57,74,.25);
+
+}
+
+/*==============================
+Button Hover
+==============================*/
+
+#loginForm button:hover{
+
+    transform:
+
+        translateY(-3px);
+
+    box-shadow:
+
+        0 18px 30px
+
+        rgba(179,57,74,.35);
+
+}
+
+/*==============================
+Button Active
+==============================*/
+
+#loginForm button:active{
+
+    transform:
+
+        scale(.97);
+
+}
+/*=========================================================
+    SIGNATURE
+=========================================================*/
+
+.signature{
+
+    margin-top:60px;
+
+    text-align:right;
+
+    font-family:"Great Vibes",cursive;
+
+    font-size:2.4rem;
+
+    color:#b3394a;
+
+    opacity:.85;
+
+    animation:signatureGlow 5s ease-in-out infinite;
+
+}
+
+/*=========================================================
+    PAPER CORNERS
+=========================================================*/
+
+.letter .corner{
+
+    position:absolute;
+
+    width:40px;
+
+    height:40px;
+
+    border:1px solid rgba(212,185,165,.4);
+
+}
+
+.corner.top-left{
+
+    top:18px;
+
+    left:18px;
+
+    border-right:none;
+
+    border-bottom:none;
+
+}
+
+.corner.top-right{
+
+    top:18px;
+
+    right:18px;
+
+    border-left:none;
+
+    border-bottom:none;
+
+}
+
+.corner.bottom-left{
+
+    bottom:18px;
+
+    left:18px;
+
+    border-right:none;
+
+    border-top:none;
+
+}
+
+.corner.bottom-right{
+
+    bottom:18px;
+
+    right:18px;
+
+    border-left:none;
+
+    border-top:none;
+
+}
+
+/*=========================================================
+    FADE SCREEN
+=========================================================*/
+
+#fadeScreen{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#f8f1e7;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:
+
+        opacity 1.2s ease,
+
+        visibility 1.2s ease;
+
+    z-index:500;
+
+}
+
+#fadeScreen.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+/*=========================================================
+    ENVELOPE OPEN ANIMATION
+=========================================================*/
+
+#loginEnvelope.open{
+
+    animation:
+
+        envelopeOpenZoom
+
+        1.6s
+
+        cubic-bezier(.22,1,.36,1)
+
+        forwards;
+
+}
+
+@keyframes envelopeOpenZoom{
+
+    0%{
+
+        transform:
+
+            scale(1);
+
+        opacity:1;
+
+    }
+
+    50%{
+
+        transform:
+
+            translateY(-18px)
+
+            scale(1.08);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:
+
+            scale(3.5);
+
+        opacity:0;
+
+    }
+
+}
+
+/*=========================================================
+    FADE PULSE
+=========================================================*/
+
+@keyframes fadePulse{
+
+    0%,100%{
+
+        opacity:.45;
+
+    }
+
+    50%{
+
+        opacity:1;
+
+    }
+
+}
+
+/*=========================================================
+    SIGNATURE GLOW
+=========================================================*/
+
+@keyframes signatureGlow{
+
+    0%,100%{
+
+        opacity:.75;
+
+    }
+
+    50%{
+
+        opacity:1;
+
+    }
+
+}
+
+/*=========================================================
+    RESPONSIVE
+=========================================================*/
+
+@media(max-width:900px){
+
+    .title{
+
+        font-size:3rem;
+
+    }
+
+    .subtitle{
+
+        font-size:1.1rem;
+
+        margin-bottom:40px;
+
+    }
+
+    #loginEnvelope{
+
+        width:320px;
+
+    }
+
+    .letter{
+
+        padding:45px 35px;
+
+        min-height:auto;
+
+    }
+
+    .letter-top h2{
+
+        font-size:2.3rem;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .flower{
+
+        display:none;
+
+    }
+
+    .title{
+
+        font-size:2.3rem;
+
+    }
+
+    .subtitle{
+
+        font-size:1rem;
+
+    }
+
+    #loginEnvelope{
+
+        width:230px;
+
+    }
+
+    .clickHint{
+
+        font-size:1rem;
+
+    }
+
+    .letter{
+
+        padding:30px 22px;
+
+        border-radius:5px;
+
+    }
+
+    .letter-top{
+
+        margin-bottom:35px;
+
+    }
+
+    .letter-top h2{
+
+        font-size:1.9rem;
+
+    }
+
+    #loginForm{
+
+        gap:20px;
+
+    }
+
+    #loginForm input{
+
+        font-size:1rem;
+
+    }
+
+    #loginForm button{
+
+        font-size:1rem;
+
+        padding:14px;
+
+    }
+
+    .signature{
+
+        font-size:2rem;
+
+    }
+
+}
+
+
+/*=========================================================
+    EXTRA SMALL DEVICES
+=========================================================*/
+
+@media(max-width:400px){
+
+    .title{
+
+        font-size:1.7rem;
+
+    }
+
+    .subtitle{
+
+        font-size:.9rem;
+
+        margin-bottom:28px;
+
+    }
+
+    #loginEnvelope{
+
+        width:170px;
+
+    }
+
+    .clickHint{
+
+        font-size:.85rem;
+
+        margin-top:22px;
+
+    }
+
+    .letter{
+
+        padding:22px 16px;
+
+    }
+
+    .letter::after{
+
+        inset:10px;
+
+    }
+
+    .letter .corner{
+
+        width:24px;
+
+        height:24px;
+
+    }
+
+    .corner.top-left{
+
+        top:10px;
+
+        left:10px;
+
+    }
+
+    .corner.top-right{
+
+        top:10px;
+
+        right:10px;
+
+    }
+
+    .corner.bottom-left{
+
+        bottom:10px;
+
+        left:10px;
+
+    }
+
+    .corner.bottom-right{
+
+        bottom:10px;
+
+        right:10px;
+
+    }
+
+    .letter-top{
+
+        margin-bottom:22px;
+
+    }
+
+    .letter-top h2{
+
+        font-size:1.5rem;
+
+        margin-bottom:8px;
+
+    }
+
+    .letter-top span{
+
+        font-size:.95rem;
+
+    }
+
+    #loginForm{
+
+        gap:16px;
+
+    }
+
+    #loginForm input{
+
+        font-size:.9rem;
+
+        padding:12px 4px;
+
+    }
+
+    #loginForm button{
+
+        font-size:.9rem;
+
+        padding:12px;
+
+        margin-top:20px;
+
+    }
+
+    .signature{
+
+        font-size:1.5rem;
+
+        margin-top:30px;
+
+    }
+
+}
+
+
+/*=========================================================
+    LANDSCAPE PHONES
+=========================================================*/
+
+@media(max-height:500px)and(orientation:landscape){
+
+    .desk{
+
+        height:auto;
+
+        min-height:100vh;
+
+        padding:30px 20px;
+
+    }
+
+    .title{
+
+        font-size:1.8rem;
+
+        margin-bottom:8px;
+
+    }
+
+    .subtitle{
+
+        font-size:.9rem;
+
+        margin-bottom:20px;
+
+    }
+
+    #loginEnvelope{
+
+        width:140px;
+
+    }
+
+    .clickHint{
+
+        margin-top:14px;
+
+        font-size:.85rem;
+
+    }
+
+    .flower-left,
+
+    .flower-right{
+
+        width:100px;
+
+        opacity:.5;
+
+    }
+
+    .flower-left{
+
+        top:auto;
+
+        bottom:20px;
+
+        left:10px;
+
+    }
+
+    .flower-right{
+
+        bottom:20px;
+
+        right:10px;
+
+        top:auto;
+
+    }
+
+    .letter .corner{
+
+        width:24px;
+
+        height:24px;
+
+    }
+
+    .corner.top-left{
+
+        top:10px;
+
+        left:10px;
+
+    }
+
+    .corner.top-right{
+
+        top:10px;
+
+        right:10px;
+
+    }
+
+    .corner.bottom-left{
+
+        bottom:10px;
+
+        left:10px;
+
+    }
+
+    .corner.bottom-right{
+
+        bottom:10px;
+
+        right:10px;
+
+    }
+
+    .letter{
+
+        padding:20px 16px;
+
+        min-height:auto;
+
+    }
+
+    .letter::after{
+
+        inset:8px;
+
+    }
+
+    .letter-top{
+
+        margin-bottom:16px;
+
+    }
+
+    .letter-top h2{
+
+        font-size:1.4rem;
+
+    }
+
+    #loginForm{
+
+        gap:12px;
+
+    }
+
+    #loginForm input{
+
+        font-size:.85rem;
+
+        padding:8px 4px;
+
+    }
+
+    #loginForm button{
+
+        font-size:.85rem;
+
+        padding:10px;
+
+        margin-top:12px;
+
+    }
+
+    .signature{
+
+        font-size:1.3rem;
+
+        margin-top:20px;
+
+    }
+
+}
+
+
+/*=========================================================
+    TOUCH OPTIMIZATION
+=========================================================*/
+
+@media(hover:none)and(pointer:coarse){
+
+    #loginEnvelope{
+
+        cursor:default;
+
+        -webkit-tap-highlight-color:transparent;
+
+        touch-action:manipulation;
+
+    }
+
+    #loginForm button{
+
+        -webkit-tap-highlight-color:transparent;
+
+        touch-action:manipulation;
+
+    }
+
+}
+
+
+/*=========================================================
+    REDUCED MOTION
+=========================================================*/
+
+@media(prefers-reduced-motion:reduce){
+
+    *{
+
+        animation:none !important;
+
+        transition:none !important;
+
+    }
+
+}
